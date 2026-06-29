@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="chat-container" data-username="{{ username }}">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Rooms</h2>
+
+        <form id="room-form">
+
+            <input
+                type="text"
+                id="room-name"
+                placeholder="Enter Room Name"
+                required>
+
+            <button type="submit">
+                Join
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h3>Current Room</h3>
+
+        <p id="current-room">Lobby</p>
+
+        <hr>
+
+        <a href="{{ url_for('logout') }}">
+            <button>Logout</button>
+        </a>
+
+    </div>
+
+    <!-- Chat Area -->
+
+    <div class="chat-main">
+
+        <div id="chat-box">
+
+        </div>
+
+        <form id="message-form">
+
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Type message..."
+                autocomplete="off"
+                required>
+
+            <button type="submit">
+
+                Send
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+
+{% endblock %}

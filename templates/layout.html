@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1>💬 Chat App</h1>
+
+        {% if session.get('username') %}
+
+        <div class="nav-right">
+
+            <span>👤 {{ session['username'] }}</span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        </div>
+
+        {% endif %}
+
+    </header>
+
+    <main class="container">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+</body>
+
+</html>
